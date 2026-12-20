@@ -72,7 +72,7 @@ public class LikoSplashScreen extends Screen {
     @Override
     public void tick() {
         if (++ticks >= SHOW_TICKS) {
-            minecraft.setScreen(next);
+            minecraft.gui.setScreen(next);
         }
     }
 
