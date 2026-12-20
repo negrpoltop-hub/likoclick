@@ -14,7 +14,6 @@ import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import org.lwjgl.glfw.GLFW;
 
 public class AutoClickerClient implements ClientModInitializer {
     public static boolean enabled = false;
@@ -30,8 +29,8 @@ public class AutoClickerClient implements ClientModInitializer {
                 Identifier.fromNamespaceAndPath("autoclicker", "main"));
         openKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.autoclicker.menu",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_P, // клавиша З на русской раскладке
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_P, // клавиша З на русской раскладке
                 cat));
         ClientTickEvents.END_CLIENT_TICK.register(AutoClickerClient::tick);
     }
