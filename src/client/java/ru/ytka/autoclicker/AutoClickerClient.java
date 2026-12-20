@@ -41,18 +41,18 @@ public class AutoClickerClient implements ClientModInitializer {
     }
 
     private static void tick(Minecraft mc) {
-        if (!splashShown && mc.screen instanceof TitleScreen title) {
+        if (!splashShown && mc.gui.screen() instanceof TitleScreen title) {
             splashShown = true;
-            mc.setScreen(new LikoSplashScreen(title));
+            mc.gui.setScreen(new LikoSplashScreen(title));
             return;
         }
 
         while (openKey.consumeClick()) {
-            mc.setScreen(new ClickerScreen());
+            mc.gui.setScreen(new ClickerScreen());
         }
 
         LocalPlayer player = mc.player;
-        if (!enabled || player == null || mc.gameMode == null || mc.screen != null) {
+        if (!enabled || player == null || mc.gameMode == null || mc.gui.screen() != null) {
             acc = 0;
             return;
         }
