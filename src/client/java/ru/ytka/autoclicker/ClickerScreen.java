@@ -27,7 +27,7 @@ public class ClickerScreen extends Screen {
         px = width - W - MARGIN - PAD;
         py = MARGIN + PAD;
 
-        speedLabel = new StringWidget(px, rowY(0) + (H - 9) / 2, W, 9, Component.empty(), font).alignCenter();
+        speedLabel = new StringWidget(px, rowY(0) + (H - 9) / 2, W, 9, Component.empty(), font);
         addRenderableWidget(speedLabel);
         refreshLabel();
 
@@ -35,8 +35,9 @@ public class ClickerScreen extends Screen {
         slider.setAlpha(0f);
         addRenderableWidget(slider);
 
-        addRenderableWidget(new StringWidget(px, rowY(2) + (H - 9) / 2, W, 9,
-                Component.literal("Автокликер"), font).alignCenter());
+        Component title = Component.literal("Автокликер");
+        int tw = font.width(title);
+        addRenderableWidget(new StringWidget(px + (W - tw) / 2, rowY(2) + (H - 9) / 2, tw, 9, title, font));
 
         Button toggle = Button.builder(Component.empty(),
                 b -> AutoClickerClient.enabled = !AutoClickerClient.enabled)
@@ -44,23 +45,27 @@ public class ClickerScreen extends Screen {
         toggle.setAlpha(0f);
         addRenderableWidget(toggle);
 
-        statusLabel = new StringWidget(px + 10, rowY(3) + (H - 9) / 2, W - 34 - 30, 9,
-                Component.empty(), font).alignLeft();
+        statusLabel = new StringWidget(px + 10, rowY(3) + (H - 9) / 2, 60, 9, Component.empty(), font);
         addRenderableWidget(statusLabel);
     }
 
     private void refreshLabel() {
         float v = (AutoClickerClient.cps - 1) / 99f;
         int color = Mth.hsvToRgb((1f - v) * 0.33f, 1f, 1f);
-        speedLabel.setMessage(Component.literal("Скорость: " + AutoClickerClient.cps + " кл/сек")
-                .withColor(color));
+        Component c = Component.literal("Скорость: " + AutoClickerClient.cps + " кл/сек").withColor(color);
+        int tw = font.width(c);
+        speedLabel.setMessage(c);
+        speedLabel.setWidth(tw);
+        speedLabel.setX(px + (W - tw) / 2);
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
-        statusLabel.setMessage(AutoClickerClient.enabled
+        Component status = AutoClickerClient.enabled
                 ? Component.literal("Включён").withColor(0x55FF55)
-                : Component.literal("Выключен").withColor(0xFF5555));
+                : Component.literal("Выключен").withColor(0xFF5555);
+        statusLabel.setMessage(status);
+        statusLabel.setWidth(font.width(status));
 
         int totalH = 4 * H + 3 * GAP;
         rbox(g, px - PAD, py - PAD, W + 2 * PAD, totalH + 2 * PAD, 9, 0xCC101010, 0xFF555555);
