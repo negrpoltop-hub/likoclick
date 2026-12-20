@@ -10,6 +10,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -33,6 +34,10 @@ public class AutoClickerClient implements ClientModInitializer {
                 GLFW.GLFW_KEY_P, // клавиша З на русской раскладке
                 cat));
         ClientTickEvents.END_CLIENT_TICK.register(AutoClickerClient::tick);
+    }
+
+    private static void swing(LocalPlayer player) {
+        player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
     }
 
     private static void tick(Minecraft mc) {
@@ -70,15 +75,15 @@ public class AutoClickerClient implements ClientModInitializer {
             if (lmb) {
                 if (hit instanceof BlockHitResult b && hit.getType() == HitResult.Type.BLOCK) {
                     mc.gameMode.startDestroyBlock(b.getBlockPos(), b.getDirection());
-                    player.swing(InteractionHand.MAIN_HAND);
+                    swing(player);
                 } else if (hit instanceof EntityHitResult e) {
                     mc.gameMode.attack(player, e.getEntity());
-                    player.swing(InteractionHand.MAIN_HAND);
+                    swing(player);
                 }
             }
             if (rmb && hit instanceof BlockHitResult b && hit.getType() == HitResult.Type.BLOCK) {
                 if (mc.gameMode.useItemOn(player, InteractionHand.MAIN_HAND, b).consumesAction()) {
-                    player.swing(InteractionHand.MAIN_HAND);
+                    swing(player);
                 }
             }
         }
